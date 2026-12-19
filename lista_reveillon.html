@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de Preços • Virada do Ano na Praia</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    color-scheme:dark;
+    --bg:#0a1120;
+    --card:#141f33;
+    --card-2:#1a2942;
+    --line:#27374f;
+    --txt:#e9effb;
+    --muted:#8fa2c0;
+    --teal:#2ee6a6;
+    --amber:#ffc247;
+    --pink:#ff6b8b;
+    --radius:16px;
+  }
+  html,body{min-height:100%}
+  body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--txt);
+    background:
+      radial-gradient(1100px 560px at 15% -10%, #16324d 0%, transparent 60%),
+      radial-gradient(900px 520px at 95% 0%, #2a1b3d 0%, transparent 55%),
+      linear-gradient(180deg,#0a1120,#101b30);
+    padding:28px 16px 70px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  .hero{text-align:center;margin-bottom:26px}
+  .hero-badge{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:rgba(46,230,166,.12);color:var(--teal);
+    font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;
+    border:1px solid rgba(46,230,166,.28);
+  }
+  .hero h1{
+    font-size:clamp(1.6rem,4vw,2.35rem);margin:14px 0 8px;letter-spacing:-.02em;
+    background:linear-gradient(95deg,#ffffff,#9fe8d1 45%,#ffc247);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);margin:0 auto;font-size:.94rem;max-width:620px;line-height:1.5}
+
+  .card{
+    background:linear-gradient(180deg,rgba(26,41,66,.92),rgba(20,31,51,.92));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 22px 48px -28px rgba(0,0,0,.95);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .card-title{
+    margin:0;font-size:1rem;letter-spacing:.02em;display:flex;align-items:center;gap:9px;font-weight:800;
+  }
+  .card-title::before{
+    content:"";width:9px;height:9px;border-radius:3px;
+    background:linear-gradient(135deg,var(--teal),var(--amber));
+    box-shadow:0 0 14px rgba(46,230,166,.6);
+  }
+  .card-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .scenario-tools{display:flex;gap:8px;flex-wrap:wrap}
+
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field > span{
+    font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--muted);font-weight:800;
+  }
+  input{
+    width:100%;background:#0d1727;border:1px solid var(--line);color:var(--txt);
+    padding:11px 13px;border-radius:11px;font-size:.9rem;font-family:inherit;
+    outline:none;transition:border-color .18s, box-shadow .18s, background .18s;
+  }
+  input::placeholder{color:#4e6180}
+  input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,166,.14);background:#0f1d30}
+  input.invalid{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,107,139,.18)!important}
+
+  .form-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn{
+    border:none;border-radius:11px;padding:11px 18px;font-weight:800;font-size:.88rem;
+    cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s, filter .15s, background .15s, border-color .15s, color .15s;
+    letter-spacing:.01em;white-space:nowrap;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-sm{padding:8px 13px;font-size:.8rem;border-radius:10px}
+  .btn-primary{
+    background:linear-gradient(135deg,#2ee6a6,#18b988);color:#04231a;
+    box-shadow:0 12px 26px -14px rgba(46,230,166,.9);
+  }
+  .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .btn-ghost:hover{color:var(--txt);border-color:#3c5375}
+  .btn-danger{background:rgba(255,107,139,.1);color:var(--pink);border:1px solid rgba(255,107,139,.3)}
+  .btn-danger:hover{background:rgba(255,107,139,.2)}
+
+  .cat-block{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:rgba(9,16,29,.55);margin-bottom:16px;
+  }
+  .cat-block:last-child{margin-bottom:0}
+  .cat-head{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:12px 15px;border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,rgba(46,230,166,.09),rgba(46,230,166,0));
+  }
+  .cat-head h3{margin:0;font-size:.96rem;letter-spacing:.01em;font-weight:800}
+  .cat-meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-size:.71rem;padding:4px 10px;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,.055);color:var(--muted);border:1px solid var(--line);
+    font-variant-numeric:tabular-nums;
+  }
+  .chip.accent{color:var(--amber);border-color:rgba(255,194,71,.32);background:rgba(255,194,71,.09);font-weight:800}
+
+  .brand-block{padding:11px 15px;border-bottom:1px dashed rgba(255,255,255,.07)}
+  .brand-block:last-child{border-bottom:none}
+  .brand-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
+  .brand-name{font-weight:800;font-size:.83rem;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
+  .brand-range{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .row{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.032);
+    margin-bottom:6px;transition:background .15s, outline-color .15s;
+    outline:1px solid transparent;
+  }
+  .row:last-child{margin-bottom:0}
+  .row:hover{background:rgba(255,255,255,.065)}
+  .row.editing{outline-color:var(--amber);background:rgba(255,194,71,.09)}
+  .row-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .pname{font-size:.88rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pmeta{font-size:.73rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row-side{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .subtotal{font-weight:800;color:var(--amber);font-size:.88rem;font-variant-numeric:tabular-nums}
+  .icon-btn{
+    background:transparent;border:1px solid var(--line);border-radius:9px;
+    width:31px;height:31px;display:grid;place-items:center;cursor:pointer;
+    font-size:.82rem;padding:0;color:var(--muted);transition:.15s;line-height:1;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.08);color:var(--txt)}
+  .icon-btn.danger:hover{background:rgba(255,107,139,.16);border-color:rgba(255,107,139,.45);color:var(--pink)}
+
+  .empty{
+    padding:28px;text-align:center;color:var(--muted);font-size:.88rem;
+    border:1px dashed var(--line);border-radius:12px;line-height:1.6;
+  }
+
+  /* ---------- CENÁRIOS: EDITOR ---------- */
+  .scenario-editor{
+    background:rgba(9,16,29,.55);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:18px;
+  }
+  .editor-head{
+    font-weight:800;font-size:.9rem;margin-bottom:12px;
+    color:var(--teal);letter-spacing:.02em;display:flex;align-items:center;gap:8px;
+  }
+  .editor-head::before{
+    content:"";width:7px;height:7px;border-radius:2px;
+    background:var(--teal);box-shadow:0 0 10px rgba(46,230,166,.7);
+  }
+  .pick-list{
+    margin:14px 0 0;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    background:rgba(9,16,29,.4);
+  }
+  .pick-row{
+    display:grid;
+    grid-template-columns:110px 1fr 72px 100px;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .pick-row:last-child{border-bottom:none}
+  .pick-cat{
+    font-size:.72rem;font-weight:800;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  select.pick-item{
+    width:100%;background:#0d1727;border:1px solid var(--line);color:var(--txt);
+    padding:8px 10px;border-radius:9px;font-size:.84rem;font-family:inherit;
+    outline:none;min-width:0;
+  }
+  select.pick-item:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,166,.14)}
+  .pick-qty{
+    width:100%;background:#0d1727;border:1px solid var(--line);color:var(--txt);
+    padding:8px 10px;border-radius:9px;font-size:.84rem;font-family:inherit;
+    outline:none;text-align:center;font-variant-numeric:tabular-nums;
+  }
+  .pick-qty:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,166,.14)}
+  .pick-subtotal{
+    text-align:right;font-weight:800;color:var(--amber);
+    font-size:.84rem;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .editor-total{
+    text-align:right;font-size:.88rem;color:var(--muted);
+    padding:12px 4px 0;border-top:1px dashed var(--line);margin-top:10px;
+  }
+  .editor-total strong{
+    color:var(--amber);font-size:1.1rem;margin-left:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .editor-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+  /* ---------- CENÁRIOS: LISTA ---------- */
+  .scenario-card{
+    background:rgba(9,16,29,.55);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:14px;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .scenario-card.editing{
+    border-color:var(--amber);
+    box-shadow:0 0 0 2px rgba(255,194,71,.18);
+  }
+  .scenario-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:12px;margin-bottom:12px;
+  }
+  .scenario-name{font-weight:800;font-size:.98rem;color:var(--txt);margin-bottom:3px}
+  .scenario-meta{font-size:.74rem;color:var(--muted)}
+  .scenario-total{
+    font-weight:800;font-size:1.12rem;color:var(--amber);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .scenario-picks{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+  .scenario-pick{
+    display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;
+    padding:7px 10px;background:rgba(255,255,255,.03);
+    border-radius:8px;font-size:.8rem;
+  }
+  .scenario-pick .pick-cat{
+    font-size:.66rem;min-width:68px;letter-spacing:.07em;
+  }
+  .scenario-pick .pick-item-name{
+    flex:1 1 auto;min-width:110px;font-weight:700;color:var(--txt);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .scenario-pick .pick-qty-txt{
+    color:var(--muted);font-size:.73rem;font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .scenario-pick .pick-sub{
+    font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums;
+    white-space:nowrap;margin-left:auto;
+  }
+  .scenario-actions{display:flex;gap:8px;justify-content:flex-end}
+
+  /* ---------- CENÁRIOS: COMPARAÇÃO ---------- */
+  .comp-table-wrap{
+    margin-top:22px;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;
+  }
+  .comp-table{width:100%;border-collapse:collapse;font-size:.84rem}
+  .comp-table th{
+    text-align:left;padding:11px 14px;font-size:.66rem;
+    text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+    font-weight:800;background:rgba(255,255,255,.04);
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  .comp-table th:not(:first-child){text-align:right}
+  .comp-table td{
+    padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);
+    text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .comp-table td:first-child{text-align:left;font-weight:700}
+  .comp-table tr:last-child td{border-bottom:none}
+  .comp-table tr.cheapest td{background:rgba(46,230,166,.06)}
+  .comp-badge{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    font-size:.63rem;font-weight:800;background:rgba(46,230,166,.16);
+    color:var(--teal);margin-left:7px;letter-spacing:.05em;
+    text-transform:uppercase;vertical-align:middle;
+  }
+  .comp-diff-pos{color:var(--pink);font-weight:800}
+  .comp-diff-zero{color:var(--teal);font-weight:800}
+
+  /* ---------- RESUMO ---------- */
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:12px;margin-bottom:22px}
+  .stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .label{font-size:.65rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:800}
+  .stat .value{font-size:1.3rem;font-weight:800;margin-top:7px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .sub-title{
+    font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;
+    color:var(--muted);font-weight:800;margin:0 0 12px;
+  }
+  .bars{margin-bottom:24px}
+  .bar-row{
+    display:grid;grid-template-columns:130px 1fr 104px;gap:12px;
+    align-items:center;margin-bottom:9px;font-size:.8rem;
+  }
+  .bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:700}
+  .bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#2ee6a6,#ffc247);transition:width .4s ease}
+  .bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;color:var(--amber)}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table.detail{width:100%;border-collapse:collapse;font-size:.84rem;min-width:660px}
+  table.detail th{
+    text-align:right;padding:11px 13px;font-size:.66rem;text-transform:uppercase;
+    letter-spacing:.1em;color:var(--muted);font-weight:800;
+    background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  table.detail th:first-child,table.detail td:first-child{text-align:left}
+  table.detail td{
+    padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.05);
+    text-align:right;font-variant-numeric:tabular-nums;
+  }
+  tr.cat-row td{font-weight:700;border-bottom:none;padding-bottom:2px}
+  tr.brand-row td{
+    font-size:.73rem;color:var(--muted);padding-top:0;padding-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.07);line-height:1.55;
+  }
+  tr.brand-row strong{color:#b9cbe6;font-weight:700}
+  tr.total-row td{
+    border-bottom:none;font-weight:800;padding-top:14px;padding-bottom:14px;
+    background:rgba(255,194,71,.06);color:var(--amber);
+  }
+  .var-badge{
+    display:inline-block;padding:2px 9px;border-radius:999px;
+    font-size:.7rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .var-low{background:rgba(46,230,166,.13);color:var(--teal)}
+  .var-mid{background:rgba(255,194,71,.13);color:var(--amber)}
+  .var-high{background:rgba(255,107,139,.13);color:var(--pink)}
+
+  .foot{text-align:center;color:#5b6d8c;font-size:.74rem;margin-top:8px}
+
+  @media(max-width:640px){
+    .card{padding:16px}
+    .pick-row{grid-template-columns:1fr;gap:6px;padding:12px}
+    .pick-row > *{width:100%}
+    .pick-subtotal{text-align:right}
+    .bar-row{grid-template-columns:96px 1fr 88px;font-size:.74rem}
+    .pname{font-size:.84rem}
+    .scenario-head{flex-direction:column;gap:6px}
+    .scenario-total{font-size:1rem}
+  }
+
+  @media print{
+    body{background:#fff!important;color:#111!important;padding:0}
+    .card,.cat-block,.stat,.row,.table-wrap,.brand-block,.scenario-card,.scenario-editor,.pick-list,.comp-table-wrap{
+      background:#fff!important;border-color:#ddd!important;
+      box-shadow:none!important;color:#111!important;
+    }
+    .hero h1{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important}
+    .hero p,.pmeta,.chip,.brand-range,.brand-row td,.label,.bar-label,.sub-title,.foot,.scenario-meta,.scenario-pick .pick-qty-txt{color:#555!important}
+    .pname,.subtotal,.brand-name,.bar-val,.stat .value,.total-row td,.scenario-name,.scenario-total,.pick-sub,.editor-total strong{color:#111!important}
+    .chip{border-color:#ccc!important;background:#f3f3f3!important}
+    .bar-track{background:#eee!important}
+    .no-print{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-badge">🌊 Réveillon na Praia</div>
+    <h1>Lista de Preços — Virada do Ano</h1>
+    <p>Cadastre os itens por categoria e marca, monte cenários de compra e compare quanto custaria cada cesta antes de sair de casa.</p>
+  </header>
+
+  <!-- FORMULÁRIO -->
+  <section class="card no-print" id="formCard">
+    <div class="card-head">
+      <h2 class="card-title">Adicionar item</h2>
+    </div>
+    <form id="form" class="form-grid" autocomplete="off">
+      <label class="field">
+        <span>Categoria</span>
+        <input id="category" list="cat-list" placeholder="Cerveja">
+      </label>
+      <label class="field">
+        <span>Marca</span>
+        <input id="brand" list="brand-list" placeholder="Amstel">
+      </label>
+      <label class="field">
+        <span>Produto</span>
+        <input id="name" placeholder="Lata 350ml">
+      </label>
+      <label class="field">
+        <span>Preço (R$)</span>
+        <input id="price" inputmode="decimal" placeholder="3,49">
+      </label>
+      <label class="field">
+        <span>Qtd.</span>
+        <input id="qty" type="number" min="1" step="1" value="1">
+      </label>
+      <label class="field">
+        <span>Unid.</span>
+        <input id="unit" list="unit-list" value="un">
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">＋ Adicionar item</button>
+        <button type="button" class="btn btn-ghost" id="cancelBtn" hidden>Cancelar edição</button>
+        <button type="button" class="btn btn-danger" id="clearBtn">Limpar tudo</button>
+      </div>
+    </form>
+    <datalist id="cat-list"></datalist>
+    <datalist id="brand-list"></datalist>
+    <datalist id="unit-list">
+      <option value="un"></option>
+      <option value="pack"></option>
+      <option value="cx"></option>
+      <option value="kg"></option>
+      <option value="L"></option>
+    </datalist>
+  </section>
+
+  <!-- LISTA DE ITENS -->
+  <section class="card">
+    <div class="card-head">
+      <div class="card-head-left">
+        <h2 class="card-title">Itens cadastrados</h2>
+        <span class="chip" id="itemCount"></span>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- CENÁRIOS -->
+  <section class="card">
+    <div class="card-head">
+      <div class="card-head-left">
+        <h2 class="card-title">Cenários de compra</h2>
+        <span class="chip" id="scenarioCount"></span>
+      </div>
+      <div class="scenario-tools no-print">
+        <button class="btn btn-ghost btn-sm" id="suggestCheapBtn" title="Cria um cenário com o item mais barato de cada categoria">🎯 Econômico</button>
+        <button class="btn btn-ghost btn-sm" id="suggestExpensiveBtn" title="Cria um cenário com o item mais caro de cada categoria">💎 Premium</button>
+        <button class="btn btn-primary btn-sm" id="newScenarioBtn">＋ Novo cenário</button>
+      </div>
+    </div>
+    <div id="scenarioEditor"></div>
+    <div id="scenarioList"></div>
+    <div id="scenarioCompare"></div>
+  </section>
+
+  <!-- RESUMO DOS ITENS -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">Resumo dos itens cadastrados</h2>
+    </div>
+    <div id="summary"></div>
+  </section>
+
+  <p class="foot no-print">Os dados ficam salvos apenas neste navegador (localStorage).</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const ITEMS_KEY = 'praia-virada-precos-v1';
+  const SCEN_KEY  = 'praia-virada-cenarios-v1';
+  const DEFAULT_CATS = ['Cerveja','Bebidas','Gelo','Carvão','Petiscos','Carnes','Frios','Pães','Frutas','Descartáveis','Outros'];
+  const SEED = [
+    { category:'Cerveja', brand:'Amstel',   name:'Lata 350ml',      price:3.49, qty:12, unit:'un' },
+    { category:'Cerveja', brand:'Brahma',   name:'Lata 350ml',      price:3.29, qty:12, unit:'un' },
+    { category:'Cerveja', brand:'Heineken', name:'Long neck 330ml', price:7.90, qty:6,  unit:'un' },
+    { category:'Gelo',    brand:'Sem marca',name:'Saco 5kg',        price:12.00,qty:2,  unit:'un' }
+  ];
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  /* ---------- STATE ---------- */
+  let items = [];
+  let scenarios = [];
+  let editingItemId = null;
+  let editingScenarioId = null; // null | 'new' | id
+
+  /* ---------- DOM ---------- */
+  const form        = $('#form');
+  const catInput    = $('#category');
+  const brandInput  = $('#brand');
+  const nameInput   = $('#name');
+  const priceInput  = $('#price');
+  const qtyInput    = $('#qty');
+  const unitInput   = $('#unit');
+  const submitBtn   = $('#submitBtn');
+  const cancelBtn   = $('#cancelBtn');
+  const clearBtn    = $('#clearBtn');
+  const listBox     = $('#list');
+  const summaryBox  = $('#summary');
+  const countChip   = $('#itemCount');
+  const catList     = $('#cat-list');
+  const brandList   = $('#brand-list');
+
+  const scenarioEditorBox  = $('#scenarioEditor');
+  const scenarioListBox    = $('#scenarioList');
+  const scenarioCompareBox = $('#scenarioCompare');
+  const scenarioCountChip  = $('#scenarioCount');
+  const newScenarioBtn     = $('#newScenarioBtn');
+  const suggestCheapBtn    = $('#suggestCheapBtn');
+  const suggestExpensiveBtn= $('#suggestExpensiveBtn');
+
+  /* ---------- HELPERS ---------- */
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, m => (
+      { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]
+    ));
+  }
+  function money(n) {
+    if (!isFinite(n)) n = 0;
+    return n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+  }
+  function parsePrice(v) {
+    if (typeof v === 'number') return v;
+    let s = String(v == null ? '' : v).trim().replace(/[^\d.,-]/g, '');
+    if (s.indexOf(',') > -1) s = s.replace(/\./g, '').replace(',', '.');
+    const n = parseFloat(s);
+    return isNaN(n) ? NaN : n;
+  }
+  function flash(input) {
+    input.classList.add('invalid');
+    setTimeout(() => input.classList.remove('invalid'), 900);
+  }
+  function subtotal(it) { return it.price * (it.qty || 1); }
+
+  function groupByCategory() {
+    const map = new Map();
+    for (const it of items) {
+      const c = it.category || 'Sem categoria';
+      if (!map.has(c)) map.set(c, []);
+      map.get(c).push(it);
+    }
+    return map;
+  }
+
+  function uniqueName(base) {
+    if (!scenarios.some(s => s.name === base)) return base;
+    let i = 2;
+    while (scenarios.some(s => s.name === base + ' ' + i)) i++;
+    return base + ' ' + i;
+  }
+
+  /* ---------- PERSISTÊNCIA ---------- */
+  function loadItems() {
+    let raw = null;
+    try { raw = localStorage.getItem(ITEMS_KEY); } catch (e) {}
+    if (raw === null) {
+      items = SEED.map(s => Object.assign({}, s, { id: uid() }));
+      saveItems();
+      return;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      items = Array.isArray(parsed) ? parsed : [];
+    } catch (e) { items = []; }
+  }
+  function saveItems() {
+    try { localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+
+  function loadScenarios() {
+    let raw = null;
+    try { raw = localStorage.getItem(SCEN_KEY); } catch (e) {}
+    if (raw === null) { scenarios = []; return; }
+    try {
+      const parsed = JSON.parse(raw);
+      scenarios = Array.isArray(parsed) ? parsed : [];
+    } catch (e) { scenarios = []; }
+  }
+  function saveScenarios() {
+    try { localStorage.setItem(SCEN_KEY, JSON.stringify(scenarios)); } catch (e) {}
+  }
+
+  function cleanOrphanPicks() {
+    const ids = new Set(items.map(i => i.id));
+    scenarios.forEach(s => {
+      s.picks = s.picks.filter(p => ids.has(p.itemId));
+    });
+  }
+
+  /* ---------- RENDER: LISTA DE ITENS ---------- */
+  function renderList() {
+    if (!items.length) {
+      listBox.innerHTML = '<div class="empty">Nenhum item ainda. 🍻<br>Adicione o primeiro produto no formulário acima.</div>';
+      return;
+    }
+
+    const byCat = groupByCategory();
+    const cats = [...byCat.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    let html = '';
+
+    for (const c of cats) {
+      const list = byCat.get(c);
+      const prices = list.map(i => i.price);
+      const min = Math.min(...prices);
+      const max = Math.max(...prices);
+      const total = list.reduce((s, i) => s + subtotal(i), 0);
+
+      html += '<div class="cat-block">';
+      html += '<div class="cat-head">';
+      html += '<h3>' + esc(c) + '</h3>';
+      html += '<div class="cat-meta">';
+      html += '<span class="chip">' + list.length + (list.length === 1 ? ' item' : ' itens') + '</span>';
+      html += '<span class="chip">' + money(min) + (min === max ? '' : ' – ' + money(max)) + '</span>';
+      html += '<span class="chip accent">' + money(total) + '</span>';
+      html += '</div></div>';
+
+      const byBrand = new Map();
+      for (const it of list) {
+        const b = it.brand || 'Sem marca';
+        if (!byBrand.has(b)) byBrand.set(b, []);
+        byBrand.get(b).push(it);
+      }
+      const brands = [...byBrand.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+      for (const b of brands) {
+        const rows = byBrand.get(b).slice().sort((x, y) => x.price - y.price);
+        const bp = rows.map(r => r.price);
+        const bmin = Math.min(...bp);
+        const bmax = Math.max(...bp);
+
+        html += '<div class="brand-block">';
+        html += '<div class="brand-head">';
+        html += '<span class="brand-name">' + esc(b) + '</span>';
+        html += '<span class="brand-range">' + money(bmin) + (bmin === bmax ? '' : ' – ' + money(bmax)) + '</span>';
+        html += '</div>';
+
+        for (const it of rows) {
+          const editing = editingItemId === it.id;
+          html += '<div class="row' + (editing ? ' editing' : '') + '">';
+          html += '<div class="row-main">';
+          html += '<span class="pname">' + esc(it.name) + '</span>';
+          html += '<span class="pmeta">' + (it.qty || 1) + ' ' + esc(it.unit || 'un') + ' × ' + money(it.price) + '</span>';
+          html += '</div>';
+          html += '<div class="row-side">';
+          html += '<span class="subtotal">' + money(subtotal(it)) + '</span>';
+          html += '<button class="icon-btn" data-edit="' + it.id + '" title="Editar item">✏️</button>';
+          html += '<button class="icon-btn danger" data-del="' + it.id + '" title="Remover item">🗑️</button>';
+          html += '</div></div>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    listBox.innerHTML = html;
+  }
+
+  /* ---------- RENDER: RESUMO DOS ITENS ---------- */
+  function renderSummary() {
+    if (!items.length) {
+      summaryBox.innerHTML = '<div class="empty">O resumo com preços, médias e variações aparecerá aqui assim que você cadastrar itens.</div>';
+      return;
+    }
+
+    const prices = items.map(i => i.price);
+    const totalValue = items.reduce((s, i) => s + subtotal(i), 0);
+    const totalUnits = items.reduce((s, i) => s + (i.qty || 1), 0);
+    const gMin = Math.min(...prices);
+    const gMax = Math.max(...prices);
+    const gAvg = prices.reduce((a, b) => a + b, 0) / prices.length;
+    const catSet = new Set(items.map(i => i.category || 'Sem categoria'));
+    const brandSet = new Set(items.map(i => i.brand || 'Sem marca'));
+
+    let html = '<div class="stat-grid">';
+    html += statCard('Total estimado', money(totalValue), 'var(--amber)');
+    html += statCard('Itens cadastrados', String(items.length));
+    html += statCard('Unidades', String(totalUnits));
+    html += statCard('Categorias', String(catSet.size));
+    html += statCard('Marcas', String(brandSet.size));
+    html += statCard('Menor preço', money(gMin));
+    html += statCard('Maior preço', money(gMax));
+    html += statCard('Preço médio', money(gAvg));
+    html += '</div>';
+
+    const byCat = groupByCategory();
+    const cats = [...byCat.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+    const totals = cats.map(c => byCat.get(c).reduce((s, i) => s + subtotal(i), 0));
+    const maxTotal = Math.max(...totals, 1);
+
+    html += '<p class="sub-title">Total por categoria</p>';
+    html += '<div class="bars">';
+    cats.forEach((c, idx) => {
+      const pct = Math.max(3, (totals[idx] / maxTotal) * 100);
+      html += '<div class="bar-row">';
+      html += '<span class="bar-label">' + esc(c) + '</span>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+      html += '<span class="bar-val">' + money(totals[idx]) + '</span>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    html += '<p class="sub-title">Variação de preços por categoria</p>';
+    html += '<div class="table-wrap"><table class="detail">';
+    html += '<thead><tr>' +
+            '<th>Categoria</th><th>Itens</th><th>Menor</th><th>Maior</th>' +
+            '<th>Média</th><th>Variação</th><th>Total</th>' +
+            '</tr></thead><tbody>';
+
+    let grandTotal = 0;
+
+    for (const c of cats) {
+      const list = byCat.get(c);
+      const p = list.map(i => i.price);
+      const min = Math.min(...p);
+      const max = Math.max(...p);
+      const avg = p.reduce((a, b) => a + b, 0) / p.length;
+      const total = list.reduce((s, i) => s + subtotal(i), 0);
+      grandTotal += total;
+
+      let varCell = '<span style="color:var(--muted)">—</span>';
+      if (list.length > 1 && min > 0) {
+        const pct = ((max - min) / min) * 100;
+        const cls = pct < 10 ? 'var-low' : (pct < 30 ? 'var-mid' : 'var-high');
+        varCell = '<span class="var-badge ' + cls + '">+' + money(max - min) +
+                  ' · ' + pct.toFixed(0) + '%</span>';
+      }
+
+      html += '<tr class="cat-row">' +
+              '<td>' + esc(c) + '</td>' +
+              '<td>' + list.length + '</td>' +
+              '<td>' + money(min) + '</td>' +
+              '<td>' + money(max) + '</td>' +
+              '<td>' + money(avg) + '</td>' +
+              '<td>' + varCell + '</td>' +
+              '<td>' + money(total) + '</td>' +
+              '</tr>';
+
+      const bmap = new Map();
+      list.forEach(i => {
+        const b = i.brand || 'Sem marca';
+        if (!bmap.has(b)) bmap.set(b, []);
+        bmap.get(b).push(i.price);
+      });
+      const brandTxt = [...bmap.entries()]
+        .sort((a, b) => Math.min(...a[1]) - Math.min(...b[1]))
+        .map(([b, ps]) => {
+          const mn = Math.min(...ps);
+          const mx = Math.max(...ps);
+          return '<strong>' + esc(b) + '</strong> ' + (mn === mx ? money(mn) : money(mn) + '–' + money(mx));
+        })
+        .join(' &nbsp;·&nbsp; ');
+
+      html += '<tr class="brand-row"><td colspan="7">Marcas: ' + brandTxt + '</td></tr>';
+    }
+
+    html += '<tr class="total-row">' +
+            '<td>Total geral</td>' +
+            '<td>' + items.length + '</td>' +
+            '<td>—</td><td>—</td><td>—</td><td>—</td>' +
+            '<td>' + money(grandTotal) + '</td>' +
+            '</tr>';
+
+    html += '</tbody></table></div>';
+
+    summaryBox.innerHTML = html;
+  }
+
+  function statCard(label, value, color) {
+    return '<div class="stat"><div class="label">' + esc(label) + '</div>' +
+           '<div class="value"' + (color ? ' style="color:' + color + '"' : '') + '>' +
+           esc(value) + '</div></div>';
+  }
+
+  /* ---------- RENDER: DATALISTS ---------- */
+  function renderDatalists() {
+    const cats = new Set(DEFAULT_CATS);
+    items.forEach(i => { if (i.category) cats.add(i.category); });
+    catList.innerHTML = [...cats].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+      .map(c => '<option value="' + esc(c) + '"></option>').join('');
+
+    const brands = new Set(items.map(i => i.brand).filter(b => b && b !== 'Sem marca'));
+    brandList.innerHTML = [...brands].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+      .map(b => '<option value="' + esc(b) + '"></option>').join('');
+  }
+
+  /* ---------- RENDER: CENÁRIOS ---------- */
+  function renderScenarios() {
+    renderScenarioEditor();
+    renderScenarioList();
+    renderScenarioComparison();
+    updateCounts();
+  }
+
+  function renderScenarioEditor() {
+    if (editingScenarioId === null) {
+      scenarioEditorBox.innerHTML = '';
+      return;
+    }
+
+    const byCat = groupByCategory();
+    const cats = [...byCat.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+    if (!cats.length) {
+      scenarioEditorBox.innerHTML = '<div class="empty">Cadastre itens primeiro para criar cenários.</div>';
+      return;
+    }
+
+    const scenario = editingScenarioId === 'new'
+      ? null
+      : scenarios.find(s => s.id === editingScenarioId);
+
+    const isNew = editingScenarioId === 'new';
+
+    // Mapeia itemId -> qty do cenário atual
+    const pickByItem = new Map();
+    if (scenario) scenario.picks.forEach(p => pickByItem.set(p.itemId, p.qty));
+
+    let html = '<div class="scenario-editor">';
+    html += '<div class="editor-head">' + (isNew ? 'Novo cenário' : 'Editando cenário') + '</div>';
+    html += '<label class="field"><span>Nome do cenário</span>';
+    html += '<input id="scenarioName" placeholder="Ex: Cesta econômica" value="' +
+            esc(scenario ? scenario.name : '') + '"></label>';
+
+    html += '<div class="pick-list">';
+
+    for (const cat of cats) {
+      const catItems = byCat.get(cat).slice().sort((a, b) => a.price - b.price);
+
+      let selectedId = '';
+      let selectedQty = 1;
+
+      if (scenario) {
+        const p = catItems.find(i => pickByItem.has(i.id));
+        if (p) {
+          selectedId = p.id;
+          selectedQty = pickByItem.get(p.id);
+        }
+      } else {
+        // Default: item mais barato
+        selectedId = catItems[0].id;
+        selectedQty = catItems[0].qty || 1;
+      }
+
+      const selItem = catItems.find(i => i.id === selectedId);
+      const sub = selItem ? selItem.price * selectedQty : 0;
+
+      html += '<div class="pick-row" data-category="' + esc(cat) + '">';
+      html += '<div class="pick-cat">' + esc(cat) + '</div>';
+      html += '<select class="pick-item">';
+      html += '<option value="">— Não incluir —</option>';
+      for (const it of catItems) {
+        const sel = it.id === selectedId ? ' selected' : '';
+        html += '<option value="' + it.id + '"' + sel + '>' +
+                esc(it.brand + ' — ' + it.name) + ' (' + money(it.price) + ')</option>';
+      }
+      html += '</select>';
+      html += '<input type="number" class="pick-qty" min="1" value="' + selectedQty + '">';
+      html += '<div class="pick-subtotal">' + money(sub) + '</div>';
+      html += '</div>';
+    }
+
+    html += '</div>';
+    html += '<div class="editor-total">Total do cenário: <strong id="editorTotal">R$ 0,00</strong></div>';
+    html += '<div class="editor-actions">';
+    html += '<button class="btn btn-primary" id="saveScenarioBtn">💾 Salvar cenário</button>';
+    html += '<button class="btn btn-ghost" id="cancelScenarioBtn">Cancelar</button>';
+    html += '</div>';
+    html += '</div>';
+
+    scenarioEditorBox.innerHTML = html;
+    updateEditorTotals();
+  }
+
+  function updateEditorTotals() {
+    const rows = $$('.pick-row', scenarioEditorBox);
+    let total = 0;
+    for (const row of rows) {
+      const sel = row.querySelector('.pick-item');
+      const qtyEl = row.querySelector('.pick-qty');
+      const qty = Math.max(1, parseInt(qtyEl.value) || 1);
+      const itemId = sel.value;
+      let sub = 0;
+      if (itemId) {
+        const it = items.find(i => i.id === itemId);
+        if (it) sub = it.price * qty;
+      }
+      row.querySelector('.pick-subtotal').textContent = money(sub);
+      total += sub;
+    }
+    const totalEl = $('#editorTotal', scenarioEditorBox);
+    if (totalEl) totalEl.textContent = money(total);
+  }
+
+  function renderScenarioList() {
+    if (!scenarios.length) {
+      scenarioListBox.innerHTML = '<div class="empty">Nenhum cenário criado ainda. 🛒<br>Clique em <strong>＋ Novo cenário</strong> para montar sua primeira cesta.</div>';
+      return;
+    }
+
+    const itemMap = new Map(items.map(i => [i.id, i]));
+    let html = '';
+
+    for (const s of scenarios) {
+      let total = 0, totalUnits = 0, catCount = 0;
+      const rows = [];
+
+      for (const p of s.picks) {
+        const it = itemMap.get(p.itemId);
+        if (!it) continue;
+        catCount++;
+        total += it.price * p.qty;
+        totalUnits += p.qty;
+        rows.push({ it, qty: p.qty });
+      }
+
+      const editing = editingScenarioId === s.id;
+
+      html += '<div class="scenario-card' + (editing ? ' editing' : '') + '">';
+      html += '<div class="scenario-head">';
+      html += '<div>';
+      html += '<div class="scenario-name">' + esc(s.name) + '</div>';
+      html += '<div class="scenario-meta">' + catCount +
+              (catCount === 1 ? ' categoria' : ' categorias') + ' · ' +
+              totalUnits + (totalUnits === 1 ? ' unidade' : ' unidades') + '</div>';
+      html += '</div>';
+      html += '<div class="scenario-total">' + money(total) + '</div>';
+      html += '</div>';
+
+      html += '<div class="scenario-picks">';
+      for (const r of rows) {
+        html += '<div class="scenario-pick">';
+        html += '<span class="pick-cat">' + esc(r.it.category || 'Sem categoria') + '</span>';
+        html += '<span class="pick-item-name">' + esc(r.it.brand + ' — ' + r.it.name) + '</span>';
+        html += '<span class="pick-qty-txt">' + r.qty + ' ' + esc(r.it.unit || 'un') + ' × ' + money(r.it.price) + '</span>';
+        html += '<span class="pick-sub">' + money(r.it.price * r.qty) + '</span>';
+        html += '</div>';
+      }
+      html += '</div>';
+
+      html += '<div class="scenario-actions no-print">';
+      html += '<button class="icon-btn" data-edit-scenario="' + s.id + '" title="Editar cenário">✏️</button>';
+      html += '<button class="icon-btn danger" data-del-scenario="' + s.id + '" title="Excluir cenário">🗑️</button>';
+      html += '</div>';
+      html += '</div>';
+    }
+
+    scenarioListBox.innerHTML = html;
+  }
+
+  function renderScenarioComparison() {
+    if (scenarios.length < 2) {
+      scenarioCompareBox.innerHTML = scenarios.length === 1
+        ? '<div class="empty" style="font-size:.82rem">Crie mais um cenário para comparar os totais.</div>'
+        : '';
+      return;
+    }
+
+    const itemMap = new Map(items.map(i => [i.id, i]));
+    const totals = scenarios.map(s => {
+      let total = 0;
+      for (const p of s.picks) {
+        const it = itemMap.get(p.itemId);
+        if (it) total += it.price * p.qty;
+      }
+      return { s, total };
+    }).sort((a, b) => a.total - b.total);
+
+    const minTotal = totals[0].total;
+
+    let html = '<div class="comp-table-wrap"><table class="comp-table">';
+    html += '<thead><tr><th>Cenário</th><th>Total</th><th>Diferença</th></tr></thead><tbody>';
+
+    totals.forEach(({ s, total }, idx) => {
+      const diff = total - minTotal;
+      const cheapest = idx === 0;
+      const pct = minTotal > 0 ? (diff / minTotal * 100).toFixed(0) : 0;
+
+      html += '<tr' + (cheapest ? ' class="cheapest"' : '') + '>';
+      html += '<td>' + esc(s.name) + (cheapest ? '<span class="comp-badge">mais barato</span>' : '') + '</td>';
+      html += '<td>' + money(total) + '</td>';
+      html += '<td>' + (cheapest
+        ? '<span class="comp-diff-zero">—</span>'
+        : '<span class="comp-diff-pos">+' + money(diff) + ' (' + pct + '%)</span>') + '</td>';
+      html += '</tr>';
+    });
+
+    html += '</tbody></table></div>';
+    scenarioCompareBox.innerHTML = html;
+  }
+
+  /* ---------- CONTADORES ---------- */
+  function updateCounts() {
+    countChip.textContent = items.length
+      ? items.length + (items.length === 1 ? ' item' : ' itens')
+      : '';
+    scenarioCountChip.textContent = scenarios.length
+      ? scenarios.length + (scenarios.length === 1 ? ' cenário' : ' cenários')
+      : '';
+  }
+
+  /* ---------- RENDER GERAL ---------- */
+  function render() {
+    renderList();
+    renderSummary();
+    renderScenarios();
+    renderDatalists();
+    updateCounts();
+  }
+
+  /* ---------- ITENS: EDIÇÃO ---------- */
+  function startEditItem(id) {
+    const it = items.find(i => i.id === id);
+    if (!it) return;
+
+    editingItemId = id;
+    catInput.value   = it.category || '';
+    brandInput.value = (it.brand && it.brand !== 'Sem marca') ? it.brand : '';
+    nameInput.value  = it.name || '';
+    priceInput.value = String(it.price).replace('.', ',');
+    qtyInput.value   = it.qty || 1;
+    unitInput.value  = it.unit || 'un';
+
+    submitBtn.textContent = '💾 Salvar alterações';
+    cancelBtn.hidden = false;
+    $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    nameInput.focus();
+    render();
+  }
+
+  function cancelEditItem() {
+    editingItemId = null;
+    submitBtn.textContent = '＋ Adicionar item';
+    cancelBtn.hidden = true;
+    render();
+  }
+
+  /* ---------- CENÁRIOS: EDIÇÃO ---------- */
+  function startEditScenario(id) {
+    editingScenarioId = id;
+    renderScenarios();
+    scenarioEditorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const nameEl = $('#scenarioName', scenarioEditorBox);
+    if (nameEl) nameEl.focus();
+  }
+
+  function startNewScenario() {
+    if (!items.length) {
+      alert('Cadastre itens primeiro para criar um cenário.');
+      return;
+    }
+    editingScenarioId = 'new';
+    renderScenarios();
+    scenarioEditorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const nameEl = $('#scenarioName', scenarioEditorBox);
+    if (nameEl) nameEl.focus();
+  }
+
+  function cancelScenarioEdit() {
+    editingScenarioId = null;
+    renderScenarios();
+  }
+
+  function saveScenario() {
+    const nameEl = $('#scenarioName', scenarioEditorBox);
+    const name = (nameEl && nameEl.value.trim()) || 'Cenário sem nome';
+
+    const picks = [];
+    $$('.pick-row', scenarioEditorBox).forEach(row => {
+      const itemId = row.querySelector('.pick-item').value;
+      if (!itemId) return;
+      const qty = Math.max(1, parseInt(row.querySelector('.pick-qty').value) || 1);
+      picks.push({ itemId, qty });
+    });
+
+    if (!picks.length) {
+      alert('Selecione pelo menos um item no cenário.');
+      return;
+    }
+
+    if (editingScenarioId === 'new') {
+      scenarios.push({ id: uid(), name, picks });
+    } else {
+      const s = scenarios.find(s => s.id === editingScenarioId);
+      if (s) { s.name = name; s.picks = picks; }
+    }
+
+    saveScenarios();
+    editingScenarioId = null;
+    renderScenarios();
+  }
+
+  function deleteScenario(id) {
+    if (!confirm('Excluir este cenário?')) return;
+    scenarios = scenarios.filter(s => s.id !== id);
+    if (editingScenarioId === id) editingScenarioId = null;
+    saveScenarios();
+    renderScenarios();
+  }
+
+  function suggestScenario(type) {
+    const byCat = groupByCategory();
+    if (!byCat.size) {
+      alert('Cadastre itens primeiro.');
+      return;
+    }
+    const picks = [];
+    for (const [cat, list] of byCat) {
+      const sorted = list.slice().sort((a, b) => a.price - b.price);
+      const it = type === 'cheap' ? sorted[0] : sorted[sorted.length - 1];
+      picks.push({ itemId: it.id, qty: it.qty || 1 });
+    }
+    const base = type === 'cheap' ? 'Econômico' : 'Premium';
+    const name = uniqueName(base);
+    scenarios.push({ id: uid(), name, picks });
+    saveScenarios();
+    renderScenarios();
+  }
+
+  /* ---------- EVENTOS: FORM ---------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const category = catInput.value.trim() || 'Sem categoria';
+    const brand    = brandInput.value.trim() || 'Sem marca';
+    const name     = nameInput.value.trim();
+    const price    = parsePrice(priceInput.value);
+    const qty      = Math.max(1, Math.floor(Number(qtyInput.value)) || 1);
+    const unit     = unitInput.value.trim() || 'un';
+
+    if (!name) { flash(nameInput); nameInput.focus(); return; }
+    if (!isFinite(price) || price < 0) { flash(priceInput); priceInput.focus(); return; }
+
+    if (editingItemId) {
+      const it = items.find(i => i.id === editingItemId);
+      if (it) {
+        it.category = category;
+        it.brand = brand;
+        it.name = name;
+        it.price = price;
+        it.qty = qty;
+        it.unit = unit;
+      }
+      editingItemId = null;
+      submitBtn.textContent = '＋ Adicionar item';
+      cancelBtn.hidden = true;
+    } else {
+      items.push({ id: uid(), category, brand, name, price, qty, unit });
+    }
+
+    saveItems();
+    render();
+
+    nameInput.value = '';
+    brandInput.value = '';
+    priceInput.value = '';
+    nameInput.focus();
+  });
+
+  cancelBtn.addEventListener('click', cancelEditItem);
+
+  clearBtn.addEventListener('click', function () {
+    if (!items.length && !scenarios.length) return;
+    if (confirm('Apagar TODOS os itens e cenários?')) {
+      items = [];
+      scenarios = [];
+      editingItemId = null;
+      editingScenarioId = null;
+      submitBtn.textContent = '＋ Adicionar item';
+      cancelBtn.hidden = true;
+      saveItems();
+      saveScenarios();
+      render();
+    }
+  });
+
+  /* ---------- EVENTOS: LISTA DE ITENS ---------- */
+  listBox.addEventListener('click', function (e) {
+    const editBtn = e.target.closest('[data-edit]');
+    const delBtn  = e.target.closest('[data-del]');
+
+    if (editBtn) { startEditItem(editBtn.getAttribute('data-edit')); return; }
+    if (delBtn) {
+      const id = delBtn.getAttribute('data-del');
+      items = items.filter(i => i.id !== id);
+      if (editingItemId === id) cancelEditItem();
+      cleanOrphanPicks();
+      saveItems();
+      saveScenarios();
+      render();
+    }
+  });
+
+  /* ---------- EVENTOS: CENÁRIOS ---------- */
+  newScenarioBtn.addEventListener('click', startNewScenario);
+  suggestCheapBtn.addEventListener('click', function () { suggestScenario('cheap'); });
+  suggestExpensiveBtn.addEventListener('click', function () { suggestScenario('expensive'); });
+
+  // Editor: mudanças nos selects e inputs
+  scenarioEditorBox.addEventListener('change', function (e) {
+    if (e.target.matches('.pick-item')) {
+      const row = e.target.closest('.pick-row');
+      const it = items.find(i => i.id === e.target.value);
+      if (it) row.querySelector('.pick-qty').value = it.qty || 1;
+      updateEditorTotals();
+    }
+  });
+  scenarioEditorBox.addEventListener('input', function (e) {
+    if (e.target.matches('.pick-qty')) updateEditorTotals();
+  });
+
+  // Editor: botões salvar/cancelar
+  scenarioEditorBox.addEventListener('click', function (e) {
+    if (e.target.closest('#saveScenarioBtn')) { saveScenario(); return; }
+    if (e.target.closest('#cancelScenarioBtn')) { cancelScenarioEdit(); return; }
+  });
+
+  // Lista de cenários: editar/excluir
+  scenarioListBox.addEventListener('click', function (e) {
+    const editBtn = e.target.closest('[data-edit-scenario]');
+    const delBtn  = e.target.closest('[data-del-scenario]');
+    if (editBtn) { startEditScenario(editBtn.getAttribute('data-edit-scenario')); return; }
+    if (delBtn) { deleteScenario(delBtn.getAttribute('data-del-scenario')); }
+  });
+
+  /* ---------- INICIALIZAÇÃO ---------- */
+  loadItems();
+  loadScenarios();
+  cleanOrphanPicks();
+  render();
+})();
+</script>
+</body>
+</html>
